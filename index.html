@@ -21,6 +21,10 @@
       --blue: #2968ba;
       --blue-soft: #e7effc;
       --blue-border: rgba(41, 104, 186, 0.28);
+      --female: #7a49d6;
+      --female-soft: #f1ecfe;
+      --male: #2968ba;
+      --male-soft: #e7effc;
       --gold: #c27d00;
       --gold-soft: #fff3cf;
       --gold-border: rgba(194, 125, 0, 0.3);
@@ -397,8 +401,11 @@
       height: 18px;
     }
 
-    .metric:nth-child(1) .metric-icon { background: var(--red-soft); color: var(--red); }
-    .metric:nth-child(2) .metric-icon { background: var(--blue-soft); color: var(--blue); }
+    .metric:nth-child(1) .metric-icon,
+    .metric.is-female .metric-icon { background: var(--female-soft); color: var(--female); }
+    .metric:nth-child(2) .metric-icon,
+    .metric.is-male .metric-icon { background: var(--male-soft); color: var(--male); }
+    .metric.is-other .metric-icon,
     .metric:nth-child(3) .metric-icon { background: var(--gold-soft); color: var(--gold); }
     .metric:nth-child(4) .metric-icon { background: var(--green-soft); color: var(--green); }
 
@@ -423,10 +430,13 @@
       width: 28px;
       height: 4px;
       border-radius: 999px;
-      background: var(--red);
+      background: var(--female);
     }
 
-    .metric:nth-child(2) .accent { background: var(--blue); }
+    .metric:nth-child(2) .accent,
+    .metric.is-male .accent { background: var(--male); }
+    .metric.is-female .accent { background: var(--female); }
+    .metric.is-other .accent,
     .metric:nth-child(3) .accent { background: var(--gold); }
     .metric:nth-child(4) .accent { background: var(--green); }
 
@@ -565,14 +575,19 @@
     .student-cell .cell-icon {
       display: grid;
       place-items: center;
-      width: 15px;
-      height: 15px;
+      width: 17px;
+      height: 17px;
     }
 
     .student-cell .cell-icon svg {
-      width: 15px;
-      height: 15px;
+      width: 17px;
+      height: 17px;
       display: block;
+    }
+
+    .student-cell.gender-f .cell-icon svg circle {
+      fill: currentColor;
+      fill-opacity: 0.18;
     }
 
     .student-cell .cell-num {
@@ -877,6 +892,16 @@
       font-size: 14px;
     }
 
+    .bar-label svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .bar-label.is-female svg { color: var(--female); }
+    .bar-label.is-male svg { color: var(--male); }
+    .bar-label.is-other svg { color: var(--gold); }
+
     .bar-track {
       position: relative;
       height: 20px;
@@ -1172,6 +1197,12 @@
         grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
         gap: 6px;
       }
+
+      .student-cell .cell-icon,
+      .student-cell .cell-icon svg {
+        width: 15px;
+        height: 15px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1281,12 +1312,10 @@
 
     <!-- 关键指标 -->
     <section class="grid" aria-label="关键指标">
-      <article class="metric">
+      <article class="metric is-female" id="metricGroup1Card">
         <div class="metric-top">
           <div class="accent"></div>
-          <span class="metric-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M12 14v7"/><path d="M9 18h6"/></svg>
-          </span>
+          <span class="metric-icon" id="metricGroup1Icon" aria-hidden="true"></span>
         </div>
         <div>
           <span class="label" id="metricGroup1Label">女生近视率</span>
@@ -1294,12 +1323,10 @@
           <p id="metricGroup1Note">正在计算女生统计。</p>
         </div>
       </article>
-      <article class="metric">
+      <article class="metric is-male" id="metricGroup2Card">
         <div class="metric-top">
           <div class="accent"></div>
-          <span class="metric-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="14" r="5"/><path d="M14 10l6-6"/><path d="M15 4h5v5"/></svg>
-          </span>
+          <span class="metric-icon" id="metricGroup2Icon" aria-hidden="true"></span>
         </div>
         <div>
           <span class="label" id="metricGroup2Label">男生近视率</span>
@@ -1449,10 +1476,10 @@
       </article>
     </section>
 
-    <p class="footnote"><span id="dataUpdated">2026-12-07</span> 更新｜数据来源：近视率.xlsx（班级原始记录）；全国小学生近视率 36.7% 来自国家疾控局 2022 年学生常见病监测（2024 年 3 月发布）；深圳 2030 年防控目标（小学生&lt;38%）来自《深圳市综合防控儿童青少年近视实施保障工作方案》（2021 年 9 月印发）。统计口径：「近视」列填「是」（即该学生戴眼镜）计入近视；该列空白表示未戴眼镜，计为未近视。</p>
+    <p class="footnote"><span id="dataUpdated">2026-12-07</span> 更新｜全国小学生近视率 36.7% 来自国家疾控局 2022 年学生常见病监测（2024 年 3 月发布）；深圳 2030 年防控目标（小学生&lt;38%）来自《深圳市综合防控儿童青少年近视实施保障工作方案》（2021 年 9 月印发）。统计口径：戴眼镜计入近视，未戴眼镜计为未近视。</p>
   </main>
 
-  <!-- records 与 history 数据由 update_page_data.py 根据 近视率.xlsx 生成 -->
+  <!-- records 与 history 数据由 update_page_data.py 生成 -->
   <script type="application/json" id="records-data">[{"gender":"女","myopia":true},{"gender":"男","myopia":false},{"gender":"男","myopia":false},{"gender":"女","myopia":true},{"gender":"男","myopia":false},{"gender":"女","myopia":false},{"gender":"男","myopia":false},{"gender":"女","myopia":true},{"gender":"男","myopia":false},{"gender":"女","myopia":false},{"gender":"女","myopia":false},{"gender":"男","myopia":false},{"gender":"女","myopia":true},{"gender":"男","myopia":true},{"gender":"女","myopia":true},{"gender":"女","myopia":false},{"gender":"男","myopia":false},{"gender":"女","myopia":false},{"gender":"男","myopia":false},{"gender":"女","myopia":false},{"gender":"男","myopia":false},{"gender":"女","myopia":false},{"gender":"男","myopia":false},{"gender":"女","myopia":false},{"gender":"男","myopia":false},{"gender":"女","myopia":true},{"gender":"女","myopia":true},{"gender":"女","myopia":false},{"gender":"男","myopia":true},{"gender":"女","myopia":true},{"gender":"男","myopia":false},{"gender":"男","myopia":false},{"gender":"女","myopia":true},{"gender":"男","myopia":true},{"gender":"女","myopia":false},{"gender":"男","myopia":false},{"gender":"女","myopia":true},{"gender":"男","myopia":false},{"gender":"女","myopia":false},{"gender":"女","myopia":true},{"gender":"女","myopia":true},{"gender":"男","myopia":false},{"gender":"男","myopia":false},{"gender":"女","myopia":true}]</script>
   <script type="application/json" id="history-data">[{"date":"2026-07-07","total":46,"myopia":15,"femaleTotal":24,"femaleMyopia":11,"maleTotal":22,"maleMyopia":4},{"date":"2026-10-14","total":44,"myopia":14,"femaleTotal":24,"femaleMyopia":11,"maleTotal":20,"maleMyopia":3},{"date":"2026-10-21","total":44,"myopia":15,"femaleTotal":24,"femaleMyopia":12,"maleTotal":20,"maleMyopia":3},{"date":"2026-12-07","total":44,"myopia":16,"femaleTotal":24,"femaleMyopia":13,"maleTotal":20,"maleMyopia":3}]</script>
   <script>
@@ -1534,7 +1561,7 @@
 
     document.querySelector("#overallCount").textContent = `${myopia} / ${total} 人近视`;
     document.querySelector("#sampleCount").textContent = `样本 ${total} 人`;
-    document.querySelector("#heroCopy").textContent = `基于 ${total} 名学生的性别和戴镜情况统计。「近视」列填「是」计入近视，空白按未近视处理。`;
+    document.querySelector("#heroCopy").textContent = `基于 ${total} 名学生的性别和戴镜情况统计。`;
 
     // 2. 基准对比与标尺（量程默认 0~50%，超过 45% 时自动扩展避免位置失真）
     const SCALE_MAX = overallRate > 45 ? Math.min(100, Math.ceil((overallRate + 8) / 10) * 10) : 50;
@@ -1601,11 +1628,35 @@
       return { label: gender, total: items.length, myopia: count, rate: percent(count, items.length) };
     });
 
+    const genderIconSvg = (label, strokeWidth = 2.2) => {
+      if (label === "女") {
+        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${strokeWidth}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9.2" r="5"/><path d="M12 14.2v7"/><path d="M9 18.2h6"/></svg>`;
+      }
+      if (label === "男") {
+        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${strokeWidth}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.8" cy="14.2" r="5"/><path d="M13.34 10.66L19.5 4.5"/><path d="M14.5 4.5h5v5"/></svg>`;
+      }
+      return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${strokeWidth}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg>`;
+    };
+
+    const genderThemeClass = (label) => (label === "女" ? "is-female" : (label === "男" ? "is-male" : "is-other"));
+
     // 填充前两张互补指标卡片（女生/男生近视率）
     function renderGroupMetric(idx, groupItem, fallbackLabel) {
+      const cardEl = document.querySelector(`#metricGroup${idx}Card`);
+      const iconEl = document.querySelector(`#metricGroup${idx}Icon`);
       const labelEl = document.querySelector(`#metricGroup${idx}Label`);
       const rateEl = document.querySelector(`#metricGroup${idx}Rate`);
       const noteEl = document.querySelector(`#metricGroup${idx}Note`);
+      const genderKey = groupItem ? groupItem.label : (fallbackLabel === "女生" ? "女" : "男");
+
+      if (cardEl) {
+        cardEl.classList.remove("is-female", "is-male", "is-other");
+        cardEl.classList.add(genderThemeClass(genderKey));
+      }
+      if (iconEl) {
+        iconEl.innerHTML = genderIconSvg(genderKey, 2);
+      }
+
       if (groupItem) {
         const gLabel = genderName(groupItem.label);
         labelEl.textContent = `${gLabel}近视率`;
@@ -1649,23 +1700,14 @@
         ? `${escapeHtml(genderName(byGender[0].label))}近视率为 <strong>${fmt(byGender[0].rate)}</strong>（${byGender[0].myopia}/${byGender[0].total}）；当前只有一个性别分组，不计算组间差异。`
         : "暂无性别分组数据。";
 
-    const genderIconSvg = (label) => {
-      if (label === "女") {
-        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M12 14v7"/><path d="M9 18h6"/></svg>`;
-      }
-      if (label === "男") {
-        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="14" r="5"/><path d="M14 10l6-6"/><path d="M15 4h5v5"/></svg>`;
-      }
-      return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg>`;
-    };
-
     // 性别柱状图（含全国均值参照虚线，超出均值自动用预警配色）
     const genderBarsEl = document.querySelector("#genderBars");
     genderBarsEl.innerHTML = byGender.map((item, idx) => {
       const alertClass = item.rate >= NATIONAL_PRIMARY_RATE ? " is-alert" : "";
+      const themeClass = genderThemeClass(item.label);
       return `
         <div class="bar-row">
-          <span class="bar-label">${escapeHtml(genderName(item.label))}</span>
+          <span class="bar-label ${themeClass}">${genderIconSvg(item.label, 2.2)}<span>${escapeHtml(genderName(item.label))}</span></span>
           <div class="bar-track" aria-label="${escapeHtml(item.label)}近视率 ${fmt(item.rate)}">
             <div class="bar-fill-clip">
               <div class="bar-fill${alertClass}" id="barFill${idx}"></div>
@@ -1712,7 +1754,7 @@
       const idx = String(i + 1).padStart(2, "0");
       const isFemale = student.gender === "女";
       const isMale = student.gender === "男";
-      const icon = genderIconSvg(student.gender);
+      const icon = genderIconSvg(student.gender, 2.35);
       const statusText = student.myopia ? "已近视" : "未近视";
       const cellClass = student.myopia ? "myopia-yes" : "myopia-no";
       const genderClass = isFemale ? "gender-f" : (isMale ? "gender-m" : "gender-other");
