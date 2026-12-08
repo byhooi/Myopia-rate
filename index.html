@@ -7,25 +7,28 @@
   <style>
     :root {
       color-scheme: light;
-      --paper: #f5f7fa;
+      --paper: #f3f6fa;
       --panel: #ffffff;
-      --ink: #172026;
-      --muted: #5f6f7a;
-      --line: #d8e0e6;
-      --green: #0b8f75;
-      --green-soft: #dff3ee;
-      --green-border: rgba(11, 143, 117, 0.35);
-      --red: #cf4d3f;
-      --red-soft: #ffe7e2;
-      --red-border: rgba(207, 77, 63, 0.4);
-      --blue: #2c6bbd;
-      --blue-soft: #e5eefb;
-      --gold: #b87a00;
-      --gold-soft: #fff1c9;
-      --shadow: 0 16px 40px rgba(23, 32, 38, 0.07);
-      --radius: 10px;
+      --ink: #131c24;
+      --muted: #5c6b77;
+      --line: rgba(209, 219, 228, 0.85);
+      --green: #0a8f74;
+      --green-soft: #e3f5f0;
+      --green-border: rgba(10, 143, 116, 0.32);
+      --red: #d1493b;
+      --red-soft: #ffebe6;
+      --red-border: rgba(209, 73, 59, 0.34);
+      --blue: #2968ba;
+      --blue-soft: #e7effc;
+      --blue-border: rgba(41, 104, 186, 0.28);
+      --gold: #c27d00;
+      --gold-soft: #fff3cf;
+      --gold-border: rgba(194, 125, 0, 0.3);
+      --shadow: 0 10px 30px rgba(19, 28, 36, 0.05), 0 1px 3px rgba(19, 28, 36, 0.04);
+      --shadow-hover: 0 18px 44px rgba(19, 28, 36, 0.09), 0 2px 6px rgba(19, 28, 36, 0.05);
+      --radius: 16px;
       /* 基准标尺位置：占 0~50% 量程的百分比，由 JS 依据基准常量写入 */
-      --benchmark-national: 71.2%;
+      --benchmark-national: 73.4%;
       --benchmark-buffer-end: 76%;
     }
 
@@ -35,115 +38,191 @@
 
     body {
       margin: 0;
+      min-height: 100vh;
       background:
-        linear-gradient(90deg, rgba(23, 32, 38, 0.04) 1px, transparent 1px),
-        linear-gradient(0deg, rgba(23, 32, 38, 0.04) 1px, transparent 1px),
+        radial-gradient(880px 440px at 8% -4%, rgba(10, 143, 116, 0.11), transparent 68%),
+        radial-gradient(760px 420px at 94% 2%, rgba(41, 104, 186, 0.1), transparent 65%),
+        radial-gradient(rgba(19, 28, 36, 0.07) 1px, transparent 1px),
         var(--paper);
-      background-size: 28px 28px;
+      background-size: 100% 100%, 100% 100%, 24px 24px, 100% 100%;
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
       letter-spacing: 0;
     }
 
     .shell {
-      width: min(1180px, calc(100% - 32px));
+      width: min(1160px, calc(100% - 32px));
       margin: 0 auto;
-      padding: 32px 0 48px;
+      padding: 36px 0 56px;
     }
 
     .hero {
       display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr);
-      gap: 22px;
+      grid-template-columns: minmax(0, 1.12fr) minmax(310px, 0.88fr);
+      gap: 20px;
       align-items: stretch;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .headline,
     .panel,
     .metric {
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), var(--shadow);
+      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s ease, border-color 0.24s ease;
     }
 
     .headline:hover,
     .panel:hover,
     .metric:hover {
       transform: translateY(-2px);
-      box-shadow: 0 20px 48px rgba(23, 32, 38, 0.11);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), var(--shadow-hover);
+      border-color: rgba(186, 199, 211, 0.95);
     }
 
     .headline {
-      padding: 28px;
-      min-height: 330px;
+      padding: 32px;
+      min-height: 340px;
       display: grid;
       align-content: space-between;
       overflow: hidden;
       position: relative;
+      background:
+        radial-gradient(360px 260px at 96% 10%, rgba(41, 104, 186, 0.08), transparent 72%),
+        linear-gradient(160deg, rgba(255, 255, 255, 0.98), rgba(248, 251, 254, 0.92));
     }
 
     .headline::after {
       content: "";
       position: absolute;
-      right: 28px;
-      top: 24px;
-      width: 190px;
-      height: 190px;
-      background:
-        radial-gradient(circle at 50% 50%, transparent 31%, rgba(44, 107, 189, 0.9) 32% 36%, transparent 37%),
-        linear-gradient(90deg, transparent 48%, rgba(207, 77, 63, 0.8) 49% 51%, transparent 52%),
-        linear-gradient(0deg, transparent 48%, rgba(11, 143, 117, 0.7) 49% 51%, transparent 52%);
+      right: -32px;
+      top: -32px;
+      width: 240px;
+      height: 240px;
       border-radius: 50%;
-      opacity: 0.22;
-      transform: rotate(-10deg);
+      background:
+        repeating-radial-gradient(
+          circle at center,
+          rgba(41, 104, 186, 0.08) 0 1.5px,
+          transparent 1.5px 22px
+        );
+      mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.85) 25%, transparent 72%);
+      -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.85) 25%, transparent 72%);
       pointer-events: none;
     }
 
     .eyebrow {
-      color: var(--green);
-      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      color: #076c57;
+      font-size: 12px;
       font-weight: 800;
-      letter-spacing: 0.08em;
-      margin: 0 0 14px;
+      letter-spacing: 0.06em;
+      margin: 0 0 18px;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 3px rgba(10, 143, 116, 0.2);
     }
 
     h1 {
       max-width: 620px;
       margin: 0;
-      font-size: clamp(34px, 6vw, 66px);
-      line-height: 1.02;
-      letter-spacing: -0.01em;
+      font-size: clamp(34px, 5.4vw, 58px);
+      font-weight: 850;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      background: linear-gradient(135deg, #131c24 0%, #273c4f 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     .hero-copy {
-      max-width: 680px;
+      max-width: 580px;
       margin: 18px 0 0;
       color: var(--muted);
       font-size: 15px;
       line-height: 1.8;
     }
 
+    .headline-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 18px;
+      margin-top: 18px;
+      border-top: 1px dashed rgba(209, 219, 228, 0.85);
+    }
+
+    .copy-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(19, 28, 36, 0.04);
+      transition: all 0.2s ease;
+    }
+
+    .copy-btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .copy-btn:hover {
+      background: #f4f8fc;
+      border-color: #b5c4d1;
+      transform: translateY(-1px);
+    }
+
+    .copy-btn.copied {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+      color: #076c57;
+    }
+
     .rate-stage {
-      min-height: 330px;
-      padding: 24px;
+      min-height: 340px;
+      padding: 26px 28px;
       display: grid;
       grid-template-rows: auto 1fr auto;
       gap: 16px;
       background:
-        linear-gradient(135deg, rgba(11, 143, 117, 0.12), rgba(44, 107, 189, 0.08)),
-        var(--panel);
+        radial-gradient(280px 220px at 85% 12%, rgba(209, 73, 59, 0.07), transparent 72%),
+        linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(242, 247, 252, 0.94));
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), var(--shadow);
+      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s ease;
     }
 
     .rate-stage:hover {
       transform: translateY(-2px);
-      box-shadow: 0 20px 48px rgba(23, 32, 38, 0.11);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), var(--shadow-hover);
     }
 
     .stage-top,
@@ -156,9 +235,19 @@
       gap: 12px;
     }
 
+    .sample-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #eef3f8;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
     .label {
       color: var(--muted);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
     }
 
@@ -166,41 +255,60 @@
       align-self: center;
       display: grid;
       place-items: center;
-      width: min(260px, 74vw);
+      width: min(232px, 68vw);
       aspect-ratio: 1;
       margin: 0 auto;
-      border-radius: 50%;
-      background:
-        conic-gradient(var(--red) 0 var(--rate-deg, 0deg), #e9eef2 var(--rate-deg, 0deg) 360deg);
       position: relative;
-      transition: box-shadow 0.3s ease;
     }
 
-    .big-rate::before {
-      content: "";
+    .donut-svg {
       position: absolute;
-      inset: 22px;
-      border-radius: 50%;
-      background: var(--panel);
-      box-shadow: inset 0 0 0 1px var(--line);
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+      filter: drop-shadow(0 6px 14px rgba(19, 28, 36, 0.06));
     }
 
-    .big-rate strong,
-    .big-rate span {
+    .donut-track {
+      fill: none;
+      stroke: #e9eff5;
+      stroke-width: 14;
+    }
+
+    .donut-progress {
+      fill: none;
+      stroke-width: 14;
+      stroke-linecap: round;
+      transition: stroke 0.3s ease;
+    }
+
+    .big-rate-inner {
       position: relative;
       z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
     }
 
     .big-rate strong {
-      font-size: clamp(42px, 8vw, 72px);
+      font-size: clamp(38px, 6vw, 54px);
+      font-weight: 850;
       line-height: 1;
+      letter-spacing: -0.02em;
       font-variant-numeric: tabular-nums;
+      color: var(--ink);
     }
 
     .big-rate span {
-      margin-top: 8px;
+      margin-top: 10px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #f4f7fa;
+      border: 1px solid var(--line);
       color: var(--muted);
-      font-size: 14px;
+      font-size: 12px;
       font-weight: 700;
     }
 
@@ -213,29 +321,52 @@
     .mini-stat {
       padding: 12px 14px;
       border: 1px solid var(--line);
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.75);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
+    .mini-stat-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .mini-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .mini-dot.red { background: var(--red); }
+    .mini-dot.green { background: var(--green); }
+
     .mini-stat b {
-      display: block;
-      font-size: 24px;
+      font-size: 22px;
+      font-weight: 850;
       font-variant-numeric: tabular-nums;
-      margin-top: 4px;
     }
 
     .grid {
       display: grid;
       grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 22px;
+      gap: 14px;
+      margin-bottom: 20px;
     }
 
     .metric {
-      min-height: 136px;
-      padding: 18px;
-      display: grid;
-      align-content: space-between;
+      min-height: 148px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
     }
 
     .metric:nth-child(1),
@@ -245,41 +376,70 @@
       grid-column: span 3;
     }
 
+    .metric-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .metric-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .metric-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .metric:nth-child(1) .metric-icon { background: var(--red-soft); color: var(--red); }
+    .metric:nth-child(2) .metric-icon { background: var(--blue-soft); color: var(--blue); }
+    .metric:nth-child(3) .metric-icon { background: var(--gold-soft); color: var(--gold); }
+    .metric:nth-child(4) .metric-icon { background: var(--green-soft); color: var(--green); }
+
     .metric strong {
       display: block;
-      font-size: clamp(28px, 4vw, 40px);
-      line-height: 1;
+      font-size: clamp(26px, 3.2vw, 34px);
+      font-weight: 850;
+      line-height: 1.1;
       margin-top: 12px;
+      letter-spacing: -0.015em;
       font-variant-numeric: tabular-nums;
     }
 
     .metric p {
-      margin: 10px 0 0;
+      margin: 8px 0 0;
       color: var(--muted);
-      line-height: 1.6;
-      font-size: 13px;
+      line-height: 1.55;
+      font-size: 12.5px;
     }
 
     .metric .accent {
-      width: 34px;
-      height: 5px;
+      width: 28px;
+      height: 4px;
       border-radius: 999px;
-      background: var(--green);
+      background: var(--red);
     }
 
-    .metric:nth-child(2) .accent { background: var(--red); }
-    .metric:nth-child(3) .accent { background: var(--blue); }
-    .metric:nth-child(4) .accent { background: var(--gold); }
+    .metric:nth-child(2) .accent { background: var(--blue); }
+    .metric:nth-child(3) .accent { background: var(--gold); }
+    .metric:nth-child(4) .accent { background: var(--green); }
 
     .panel {
-      padding: 24px;
+      padding: 26px 28px;
       min-width: 0;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     h2 {
       margin: 0;
-      font-size: 20px;
+      font-size: 19px;
+      font-weight: 800;
       letter-spacing: -0.01em;
     }
 
@@ -347,21 +507,24 @@
     .student-cell {
       position: relative;
       aspect-ratio: 1;
-      border-radius: 8px;
+      border-radius: 11px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      border: 1.5px solid transparent;
+      gap: 2px;
+      border: 1px solid transparent;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72), 0 2px 5px rgba(19, 28, 36, 0.04);
       transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, opacity 0.25s ease;
       user-select: none;
+      cursor: pointer;
     }
 
     .student-cell:hover,
     .student-cell:focus-visible {
-      transform: scale(1.18) translateY(-4px);
+      transform: scale(1.16) translateY(-4px);
       z-index: 10;
-      box-shadow: 0 10px 22px rgba(23, 32, 38, 0.16);
+      box-shadow: 0 10px 22px rgba(19, 28, 36, 0.14);
     }
 
     .student-cell:focus-visible {
@@ -370,34 +533,53 @@
     }
 
     .student-cell.dimmed {
-      opacity: 0.2;
+      opacity: 0.18;
       transform: scale(0.92);
       pointer-events: none;
     }
 
     .student-cell.myopia-yes {
-      background: var(--red-soft);
+      background: linear-gradient(155deg, #fff1ee, var(--red-soft));
       color: var(--red);
       border-color: var(--red-border);
     }
 
+    .student-cell.myopia-yes::after {
+      content: "";
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85);
+    }
+
     .student-cell.myopia-no {
-      background: var(--green-soft);
+      background: linear-gradient(155deg, #eefaf7, var(--green-soft));
       color: var(--green);
       border-color: var(--green-border);
     }
 
     .student-cell .cell-icon {
-      font-size: 14px;
-      line-height: 1;
-      margin-bottom: 2px;
-      font-weight: 800;
+      display: grid;
+      place-items: center;
+      width: 15px;
+      height: 15px;
+    }
+
+    .student-cell .cell-icon svg {
+      width: 15px;
+      height: 15px;
+      display: block;
     }
 
     .student-cell .cell-num {
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 700;
-      opacity: 0.85;
+      opacity: 0.82;
+      line-height: 1;
       font-variant-numeric: tabular-nums;
     }
 
@@ -431,6 +613,28 @@
       border-top-color: rgba(23, 32, 38, 0.95);
     }
 
+    .student-cell.tip-align-left .cell-tooltip {
+      left: 0;
+      transform: none;
+    }
+
+    .student-cell.tip-align-left .cell-tooltip::after {
+      left: 16px;
+      transform: none;
+    }
+
+    .student-cell.tip-align-right .cell-tooltip {
+      left: auto;
+      right: 0;
+      transform: none;
+    }
+
+    .student-cell.tip-align-right .cell-tooltip::after {
+      left: auto;
+      right: 16px;
+      transform: none;
+    }
+
     .student-cell:hover .cell-tooltip,
     .student-cell:focus-visible .cell-tooltip {
       opacity: 1;
@@ -438,9 +642,38 @@
       transform: translateX(-50%) translateY(-2px);
     }
 
+    .student-cell.tip-align-left:hover .cell-tooltip,
+    .student-cell.tip-align-left:focus-visible .cell-tooltip,
+    .student-cell.tip-align-right:hover .cell-tooltip,
+    .student-cell.tip-align-right:focus-visible .cell-tooltip {
+      transform: translateY(-2px);
+    }
+
+    .matrix-foot {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(209, 219, 228, 0.8);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .matrix-active-detail {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f3f6fa;
+      border: 1px solid var(--line);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
     /* 基准标尺图样式 */
     .benchmark-panel {
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .benchmark-status-badge {
@@ -449,11 +682,19 @@
       gap: 6px;
       font-size: 12px;
       font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
       background: var(--green-soft);
-      color: var(--green);
+      color: #076c57;
       border: 1px solid var(--green-border);
+    }
+
+    .benchmark-status-badge::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
     }
 
     .benchmark-status-badge.alert {
@@ -462,20 +703,25 @@
       border-color: var(--red-border);
     }
 
+    .benchmark-status-badge.alert::before {
+      background: var(--red);
+    }
+
     .benchmark-gauge-wrap {
-      margin-top: 36px;
+      margin-top: 40px;
       margin-bottom: 12px;
       position: relative;
       padding: 0 8px 12px;
     }
 
     .benchmark-track {
-      height: 20px;
+      height: 22px;
       background: #eef2f5;
       border-radius: 999px;
       display: flex;
       position: relative;
       border: 1px solid var(--line);
+      box-shadow: inset 0 2px 4px rgba(19, 28, 36, 0.06);
       overflow: visible;
     }
 
@@ -555,7 +801,7 @@
 
     .benchmark-pin {
       position: absolute;
-      top: -34px;
+      top: -38px;
       transform: translateX(-50%);
       display: flex;
       flex-direction: column;
@@ -566,14 +812,14 @@
     }
 
     .benchmark-pin-badge {
-      background: var(--ink);
+      background: linear-gradient(135deg, #1b2733, #0f1720);
       color: #ffffff;
       font-size: 12px;
       font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
       white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(23, 32, 38, 0.22);
+      box-shadow: 0 6px 16px rgba(19, 28, 36, 0.24);
     }
 
     .benchmark-pin-arrow {
@@ -581,7 +827,15 @@
       height: 0;
       border-left: 5px solid transparent;
       border-right: 5px solid transparent;
-      border-top: 6px solid var(--ink);
+      border-top: 6px solid #131c24;
+    }
+
+    .benchmark-pin-stem {
+      width: 2px;
+      height: 26px;
+      background: #131c24;
+      border-radius: 999px;
+      opacity: 0.78;
     }
 
     .benchmark-ticks {
@@ -604,23 +858,39 @@
     /* 性别条形图 */
     .bars {
       display: grid;
-      gap: 16px;
-      margin-top: 24px;
+      gap: 22px;
+      margin-top: 34px;
     }
 
     .bar-row {
       display: grid;
-      grid-template-columns: 58px 1fr 80px;
-      gap: 12px;
+      grid-template-columns: 74px 1fr 112px;
+      gap: 14px;
       align-items: center;
     }
 
+    .bar-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
     .bar-track {
-      height: 18px;
-      background: #e8edf1;
+      position: relative;
+      height: 20px;
+      background: #e9eff4;
       border-radius: 999px;
-      overflow: hidden;
       border: 1px solid var(--line);
+      box-shadow: inset 0 1px 3px rgba(19, 28, 36, 0.05);
+    }
+
+    .bar-fill-clip {
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      overflow: hidden;
     }
 
     .bar-fill {
@@ -628,11 +898,94 @@
       width: 0%;
       background: linear-gradient(90deg, var(--blue), var(--green));
       border-radius: inherit;
+      position: relative;
       transition: width 0.9s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .bar-row:nth-child(2) .bar-fill {
-      background: linear-gradient(90deg, var(--red), var(--gold));
+    .bar-fill.is-alert {
+      background: linear-gradient(90deg, #e0763e, var(--red));
+    }
+
+    .bar-fill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.28), transparent 60%);
+    }
+
+    .bar-value {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    .bar-value strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 850;
+    }
+
+    .bar-value small {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .bar-ref-line {
+      position: absolute;
+      top: -4px;
+      bottom: -4px;
+      width: 0;
+      border-left: 2px dashed rgba(11, 143, 117, 0.85);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .bar-ref-label {
+      position: absolute;
+      bottom: calc(100% + 5px);
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 10px;
+      font-weight: 700;
+      color: #066753;
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      padding: 1px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    /* 历史趋势图 */
+    .trend-chart-wrap {
+      margin-top: 18px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .trend-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .trend-detail-bar {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: #f5f8fa;
+      border: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+    }
+
+    .trend-detail-bar strong {
+      color: var(--ink);
     }
 
     .bar-value {
@@ -673,31 +1026,67 @@
     }
 
     .insight {
-      padding: 20px;
+      padding: 22px 24px;
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      background: var(--panel);
+      background: rgba(255, 255, 255, 0.92);
       min-height: 150px;
-      box-shadow: var(--shadow);
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), var(--shadow);
+      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s ease;
     }
 
     .insight:hover {
       transform: translateY(-2px);
-      box-shadow: 0 20px 48px rgba(23, 32, 38, 0.11);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), var(--shadow-hover);
+    }
+
+    .insight-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 10px;
+    }
+
+    .insight-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: var(--blue-soft);
+      color: var(--blue);
+      flex-shrink: 0;
+    }
+
+    .insight:nth-child(2) .insight-badge {
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    .insight-badge svg {
+      width: 15px;
+      height: 15px;
     }
 
     .insight b {
       display: block;
       font-size: 16px;
-      margin-bottom: 10px;
+      font-weight: 800;
     }
 
     .insight p {
       margin: 0;
       color: var(--muted);
-      line-height: 1.75;
+      line-height: 1.8;
       font-size: 14px;
+    }
+
+    .insight p strong {
+      color: var(--ink);
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: #eef3f8;
     }
 
     .footnote {
@@ -718,6 +1107,27 @@
       .metric:nth-child(3),
       .metric:nth-child(4) {
         grid-column: span 6;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .benchmark-line.national .line-tag {
+        top: 28px;
+        right: 4px;
+        font-size: 10px;
+        padding: 2px 6px;
+      }
+
+      .benchmark-line.sz-target .line-tag {
+        top: 54px;
+        left: auto;
+        right: -6px;
+        font-size: 10px;
+        padding: 2px 6px;
+      }
+
+      .benchmark-ticks {
+        margin-top: 68px;
       }
     }
 
@@ -754,7 +1164,7 @@
       }
 
       .bar-row {
-        grid-template-columns: 50px 1fr 64px;
+        grid-template-columns: 60px 1fr 88px;
         gap: 8px;
       }
 
@@ -762,23 +1172,46 @@
         grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
         gap: 6px;
       }
+    }
 
-      .benchmark-line.national .line-tag {
-        top: 28px;
-        right: 4px;
-        font-size: 10px;
-        padding: 2px 6px;
+    @media (prefers-reduced-motion: reduce) {
+      .headline,
+      .panel,
+      .metric,
+      .rate-stage,
+      .filter-btn,
+      .student-cell,
+      .cell-tooltip,
+      .benchmark-pin,
+      .bar-fill,
+      .copy-btn {
+        transition: none !important;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
       }
 
-      .benchmark-line.sz-target .line-tag {
-        top: 52px;
-        left: -8px;
-        font-size: 10px;
-        padding: 2px 6px;
+      .shell {
+        width: 100%;
+        padding: 0;
       }
 
-      .benchmark-ticks {
-        margin-top: 66px;
+      .headline,
+      .panel,
+      .metric,
+      .rate-stage,
+      .insight {
+        box-shadow: none;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .filter-group,
+      .copy-btn {
+        display: none !important;
       }
     }
   </style>
@@ -788,32 +1221,58 @@
     <section class="hero" aria-labelledby="page-title">
       <div class="headline">
         <div>
-          <p class="eyebrow">班级健康数据看板</p>
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>班级健康数据看板</p>
           <h1 id="page-title">班级近视率分析</h1>
           <p class="hero-copy" id="heroCopy">正在根据数据计算近视率。</p>
         </div>
-        <div class="legend" aria-label="图例">
-          <span class="legend-item"><i class="swatch red"></i>已标记近视</span>
-          <span class="legend-item"><i class="swatch green"></i>未近视</span>
+        <div class="headline-foot">
+          <div class="legend" aria-label="图例">
+            <span class="legend-item"><i class="swatch red"></i>已标记近视（右上圆点）</span>
+            <span class="legend-item"><i class="swatch green"></i>未近视</span>
+          </div>
+          <button type="button" class="copy-btn" id="copySummaryBtn" aria-live="polite">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>复制班级播报摘要</span>
+          </button>
         </div>
       </div>
 
       <aside class="rate-stage" aria-label="整体近视率">
         <div class="stage-top">
           <span class="label">整体近视率</span>
-          <span class="label" id="sampleCount">样本计算中</span>
+          <span class="sample-pill" id="sampleCount">样本计算中</span>
         </div>
         <div class="big-rate" id="rateDonut">
-          <strong id="overallRate">0.0%</strong>
-          <span id="overallCount">正在计算</span>
+          <svg class="donut-svg" viewBox="0 0 200 200" aria-hidden="true">
+            <defs>
+              <linearGradient id="donutGradAlert" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#e37c42" />
+                <stop offset="100%" stop-color="#d1493b" />
+              </linearGradient>
+              <linearGradient id="donutGradBuffer" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#e0a82e" />
+                <stop offset="100%" stop-color="#c27d00" />
+              </linearGradient>
+              <linearGradient id="donutGradSafe" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#2968ba" />
+                <stop offset="100%" stop-color="#0a8f74" />
+              </linearGradient>
+            </defs>
+            <circle class="donut-track" cx="100" cy="100" r="82" />
+            <circle class="donut-progress" id="donutArc" cx="100" cy="100" r="82" stroke="url(#donutGradAlert)" stroke-dasharray="515.22" stroke-dashoffset="515.22" />
+          </svg>
+          <div class="big-rate-inner">
+            <strong id="overallRate">0.0%</strong>
+            <span id="overallCount">正在计算</span>
+          </div>
         </div>
         <div class="stage-bottom">
           <div class="mini-stat">
-            <span class="label">近视人数</span>
+            <span class="mini-stat-label"><i class="mini-dot red" aria-hidden="true"></i>近视人数</span>
             <b id="myopiaCount">0</b>
           </div>
           <div class="mini-stat">
-            <span class="label">未近视人数</span>
+            <span class="mini-stat-label"><i class="mini-dot green" aria-hidden="true"></i>未近视人数</span>
             <b id="clearCount">0</b>
           </div>
         </div>
@@ -823,31 +1282,51 @@
     <!-- 关键指标 -->
     <section class="grid" aria-label="关键指标">
       <article class="metric">
-        <div class="accent"></div>
+        <div class="metric-top">
+          <div class="accent"></div>
+          <span class="metric-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M12 14v7"/><path d="M9 18h6"/></svg>
+          </span>
+        </div>
         <div>
-          <span class="label">样本总数</span>
-          <strong id="metricTotal">0</strong>
-          <p>来自 Excel 表格的有效学生记录。</p>
+          <span class="label" id="metricGroup1Label">女生近视率</span>
+          <strong id="metricGroup1Rate">0.0%</strong>
+          <p id="metricGroup1Note">正在计算女生统计。</p>
         </div>
       </article>
       <article class="metric">
-        <div class="accent"></div>
+        <div class="metric-top">
+          <div class="accent"></div>
+          <span class="metric-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="14" r="5"/><path d="M14 10l6-6"/><path d="M15 4h5v5"/></svg>
+          </span>
+        </div>
         <div>
-          <span class="label">近视占比</span>
-          <strong id="metricRate">0.0%</strong>
-          <p id="metricRateNote">正在计算近视人数。</p>
+          <span class="label" id="metricGroup2Label">男生近视率</span>
+          <strong id="metricGroup2Rate">0.0%</strong>
+          <p id="metricGroup2Note">正在计算男生统计。</p>
         </div>
       </article>
       <article class="metric">
-        <div class="accent"></div>
+        <div class="metric-top">
+          <div class="accent"></div>
+          <span class="metric-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg>
+          </span>
+        </div>
         <div>
           <span class="label">性别差异</span>
-          <strong id="metricGap">0.0点</strong>
+          <strong id="metricGap">0.0 个百分点</strong>
           <p id="metricGapNote">正在计算性别差异。</p>
         </div>
       </article>
       <article class="metric">
-        <div class="accent"></div>
+        <div class="metric-top">
+          <div class="accent"></div>
+          <span class="metric-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </span>
+        </div>
         <div>
           <span class="label">基准对比</span>
           <strong id="metricBenchmark">--</strong>
@@ -861,7 +1340,7 @@
       <div class="matrix-header">
         <div>
           <h2>全班视力分布矩阵</h2>
-          <p class="hint" id="matrixHint">每个卡片代表 1 位学生。悬停查看详情，支持点击按钮按类别筛选。</p>
+          <p class="hint" id="matrixHint">每个卡片代表 1 位学生。悬停或点击查看详情，支持按类别筛选。</p>
         </div>
         <div class="filter-group" id="filterGroup" role="group" aria-label="学生矩阵筛选">
           <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">全部</button>
@@ -871,7 +1350,11 @@
           <button type="button" class="filter-btn" data-filter="clear" aria-pressed="false">未近视</button>
         </div>
       </div>
-      <div class="matrix-grid" id="matrixGrid"></div>
+      <div class="matrix-grid" id="matrixGrid" role="list"></div>
+      <div class="matrix-foot">
+        <span id="matrixFilterSummary">当前显示全部学生记录。</span>
+        <span class="matrix-active-detail" id="matrixActiveDetail" aria-live="polite">提示：点击任意卡片可固定查看学生状态</span>
+      </div>
     </section>
 
     <!-- 近视防控基准标尺 -->
@@ -879,7 +1362,7 @@
       <div class="panel-head">
         <div>
           <h2>近视防控基准标尺</h2>
-          <p class="hint">对比国家卫健委全国小学生基准（35.6%）与深圳市 2030 防控目标（&lt;38%）。</p>
+          <p class="hint">对比国家疾控局全国小学生基准（36.7%，2022 年监测，2024 年 3 月发布）与深圳市 2030 防控目标（&lt;38%）。</p>
         </div>
         <div id="benchmarkBadge" class="benchmark-status-badge">评定中</div>
       </div>
@@ -888,22 +1371,23 @@
         <div class="benchmark-pin" id="benchmarkPin" style="left: 0%;">
           <div class="benchmark-pin-badge" id="benchmarkPinLabel">本班 0.0%</div>
           <div class="benchmark-pin-arrow"></div>
+          <div class="benchmark-pin-stem" aria-hidden="true"></div>
         </div>
 
         <div class="benchmark-track">
-          <div class="benchmark-zone safe" title="优于全国均值区间（0% ~ 35.6%）"></div>
-          <div class="benchmark-zone buffer" title="均值至目标区间（35.6% ~ 38%）"></div>
+          <div class="benchmark-zone safe" title="优于全国均值区间（0% ~ 36.7%）"></div>
+          <div class="benchmark-zone buffer" title="均值至目标区间（36.7% ~ 38%）"></div>
           <div class="benchmark-zone alert" title="防控关注区间（> 38%）"></div>
 
           <div class="benchmark-line national">
-            <span class="line-tag">全国均值 35.6%</span>
+            <span class="line-tag">全国均值 36.7%</span>
           </div>
           <div class="benchmark-line sz-target">
             <span class="line-tag">深圳目标 38%</span>
           </div>
         </div>
 
-        <div class="benchmark-ticks">
+        <div class="benchmark-ticks" id="benchmarkTicks">
           <span>0%</span>
           <span>10%</span>
           <span>20%</span>
@@ -914,8 +1398,8 @@
       </div>
 
       <div class="benchmark-legend-bar">
-        <span class="legend-item"><i class="swatch green"></i>优于全国小学生均值区（&lt;35.6%）</span>
-        <span class="legend-item"><i class="swatch yellow"></i>达标缓冲控制区（35.6% ~ 38%）</span>
+        <span class="legend-item"><i class="swatch green"></i>优于全国小学生均值区（&lt;36.7%）</span>
+        <span class="legend-item"><i class="swatch yellow"></i>达标缓冲控制区（36.7% ~ 38%）</span>
         <span class="legend-item"><i class="swatch red"></i>超标预警关注区（&gt;38%）</span>
       </div>
     </section>
@@ -931,25 +1415,51 @@
       <div class="bars" id="genderBars"></div>
     </section>
 
+    <!-- 历次变化趋势 -->
+    <section class="panel trend-panel" id="trendPanel" aria-label="历次变化趋势" hidden>
+      <div class="panel-head">
+        <div>
+          <h2>历次变化趋势</h2>
+          <p class="hint" id="trendHint">记录每次数据更新后的整体近视率走势。</p>
+        </div>
+      </div>
+      <div class="trend-chart-wrap" id="trendChart"></div>
+      <div class="trend-detail-bar" id="trendDetailBar" aria-live="polite"></div>
+    </section>
+
     <!-- 分析结论 -->
     <section class="insights" aria-label="分析结论">
       <article class="insight">
-        <b>整体水平</b>
+        <div class="insight-head">
+          <span class="insight-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          </span>
+          <b>整体水平</b>
+        </div>
         <p id="overallInsight">正在计算整体近视率。</p>
       </article>
       <article class="insight">
-        <b>性别差异</b>
+        <div class="insight-head">
+          <span class="insight-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </span>
+          <b>性别差异</b>
+        </div>
         <p id="genderInsight">正在计算性别差异。</p>
       </article>
     </section>
 
-    <p class="footnote"><span id="dataUpdated">2026-12-07</span> 更新｜数据来源：近视率.xlsx（班级原始记录）；全国小学生近视率 35.6% 来自国家卫健委 2023 年数据；深圳 2030 年防控目标（小学生&lt;38%）来自《深圳市综合防控儿童青少年近视实施方案》。统计口径：「近视」列填「是」（即该学生戴眼镜）计入近视；该列空白表示未戴眼镜，计为未近视。</p>
+    <p class="footnote"><span id="dataUpdated">2026-12-07</span> 更新｜数据来源：近视率.xlsx（班级原始记录）；全国小学生近视率 36.7% 来自国家疾控局 2022 年学生常见病监测（2024 年 3 月发布）；深圳 2030 年防控目标（小学生&lt;38%）来自《深圳市综合防控儿童青少年近视实施保障工作方案》（2021 年 9 月印发）。统计口径：「近视」列填「是」（即该学生戴眼镜）计入近视；该列空白表示未戴眼镜，计为未近视。</p>
   </main>
 
-  <!-- records 数据由 update_page_data.py 根据 近视率.xlsx 生成 -->
+  <!-- records 与 history 数据由 update_page_data.py 根据 近视率.xlsx 生成 -->
   <script type="application/json" id="records-data">[{"gender":"女","myopia":true},{"gender":"男","myopia":false},{"gender":"男","myopia":false},{"gender":"女","myopia":true},{"gender":"男","myopia":false},{"gender":"女","myopia":false},{"gender":"男","myopia":false},{"gender":"女","myopia":true},{"gender":"男","myopia":false},{"gender":"女","myopia":false},{"gender":"女","myopia":false},{"gender":"男","myopia":false},{"gender":"女","myopia":true},{"gender":"男","myopia":true},{"gender":"女","myopia":true},{"gender":"女","myopia":false},{"gender":"男","myopia":false},{"gender":"女","myopia":false},{"gender":"男","myopia":false},{"gender":"女","myopia":false},{"gender":"男","myopia":false},{"gender":"女","myopia":false},{"gender":"男","myopia":false},{"gender":"女","myopia":false},{"gender":"男","myopia":false},{"gender":"女","myopia":true},{"gender":"女","myopia":true},{"gender":"女","myopia":false},{"gender":"男","myopia":true},{"gender":"女","myopia":true},{"gender":"男","myopia":false},{"gender":"男","myopia":false},{"gender":"女","myopia":true},{"gender":"男","myopia":true},{"gender":"女","myopia":false},{"gender":"男","myopia":false},{"gender":"女","myopia":true},{"gender":"男","myopia":false},{"gender":"女","myopia":false},{"gender":"女","myopia":true},{"gender":"女","myopia":true},{"gender":"男","myopia":false},{"gender":"男","myopia":false},{"gender":"女","myopia":true}]</script>
+  <script type="application/json" id="history-data">[{"date":"2026-07-07","total":46,"myopia":15,"femaleTotal":24,"femaleMyopia":11,"maleTotal":22,"maleMyopia":4},{"date":"2026-10-14","total":44,"myopia":14,"femaleTotal":24,"femaleMyopia":11,"maleTotal":20,"maleMyopia":3},{"date":"2026-10-21","total":44,"myopia":15,"femaleTotal":24,"femaleMyopia":12,"maleTotal":20,"maleMyopia":3},{"date":"2026-12-07","total":44,"myopia":16,"femaleTotal":24,"femaleMyopia":13,"maleTotal":20,"maleMyopia":3}]</script>
   <script>
     const records = JSON.parse(document.getElementById("records-data").textContent);
+    const historyEl = document.getElementById("history-data");
+    const historyRecords = historyEl ? JSON.parse(historyEl.textContent || "[]") : [];
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const percent = (part, total) => total ? part / total * 100 : 0;
     const fmt = (value) => `${value.toFixed(1)}%`;
@@ -963,8 +1473,13 @@
     const myopia = records.filter((item) => item.myopia).length;
     const overallRate = percent(myopia, total);
 
-    // 数字缓动递增动画辅助函数
+    // 数字缓动递增动画辅助函数（自动尊重 prefers-reduced-motion）
     function animateNumber(element, start, end, duration, formatFn, onProgress) {
+      if (reduceMotion || duration <= 0) {
+        if (element && formatFn) element.textContent = formatFn(end);
+        if (onProgress) onProgress(end, 1);
+        return;
+      }
       const startTime = performance.now();
       function step(now) {
         const progress = Math.min((now - startTime) / duration, 1);
@@ -986,7 +1501,19 @@
       requestAnimationFrame(step);
     }
 
-    // 1. 整体圆环动效与大数字动画
+    // 1. 整体 SVG 圆环动效（按基准区间自动匹配渐变色）
+    const NATIONAL_PRIMARY_RATE = 36.7;
+    const SZ_TARGET_RATE = 38.0;
+    const donutArcEl = document.querySelector("#donutArc");
+    const DONUT_CIRCUMFERENCE = 2 * Math.PI * 82;
+    if (donutArcEl) {
+      const gradId = overallRate < NATIONAL_PRIMARY_RATE
+        ? "donutGradSafe"
+        : (overallRate < SZ_TARGET_RATE ? "donutGradBuffer" : "donutGradAlert");
+      donutArcEl.setAttribute("stroke", `url(#${gradId})`);
+      donutArcEl.setAttribute("stroke-dasharray", DONUT_CIRCUMFERENCE.toFixed(2));
+    }
+
     animateNumber(
       document.querySelector("#overallRate"),
       0,
@@ -994,28 +1521,34 @@
       950,
       (val) => fmt(val),
       (val) => {
-        document.documentElement.style.setProperty("--rate-deg", `${val * 3.6}deg`);
+        if (donutArcEl) {
+          const clamped = Math.min(Math.max(val, 0), 100);
+          const offset = DONUT_CIRCUMFERENCE * (1 - clamped / 100);
+          donutArcEl.setAttribute("stroke-dashoffset", offset.toFixed(2));
+        }
       }
     );
 
     animateNumber(document.querySelector("#myopiaCount"), 0, myopia, 800, (v) => Math.round(v));
     animateNumber(document.querySelector("#clearCount"), 0, total - myopia, 800, (v) => Math.round(v));
-    animateNumber(document.querySelector("#metricTotal"), 0, total, 800, (v) => Math.round(v));
-    animateNumber(document.querySelector("#metricRate"), 0, overallRate, 950, (v) => fmt(v));
 
-    document.querySelector("#overallCount").textContent = `${myopia} 人近视`;
+    document.querySelector("#overallCount").textContent = `${myopia} / ${total} 人近视`;
     document.querySelector("#sampleCount").textContent = `样本 ${total} 人`;
     document.querySelector("#heroCopy").textContent = `基于 ${total} 名学生的性别和戴镜情况统计。「近视」列填「是」计入近视，空白按未近视处理。`;
-    document.querySelector("#metricRateNote").textContent = `${myopia} 人被明确标记为近视。`;
 
-    // 2. 基准对比与标尺
-    // 标尺量程固定为 0~50%，基准位置由常量换算后写入 CSS 变量，避免 CSS 里重复硬编码。
-    const NATIONAL_PRIMARY_RATE = 35.6;
-    const SZ_TARGET_RATE = 38.0;
-    const SCALE_MAX = 50;
+    // 2. 基准对比与标尺（量程默认 0~50%，超过 45% 时自动扩展避免位置失真）
+    const SCALE_MAX = overallRate > 45 ? Math.min(100, Math.ceil((overallRate + 8) / 10) * 10) : 50;
     const scalePercent = (value) => `${(value / SCALE_MAX) * 100}%`;
     document.documentElement.style.setProperty("--benchmark-national", scalePercent(NATIONAL_PRIMARY_RATE));
     document.documentElement.style.setProperty("--benchmark-buffer-end", scalePercent(SZ_TARGET_RATE));
+
+    // 动态生成标尺刻度
+    const ticksEl = document.querySelector("#benchmarkTicks");
+    const tickCount = 5;
+    ticksEl.innerHTML = Array.from({ length: tickCount + 1 }, (_, idx) => {
+      const val = Math.round((SCALE_MAX / tickCount) * idx);
+      return `<span>${val}%</span>`;
+    }).join("");
 
     const diffNational = overallRate - NATIONAL_PRIMARY_RATE;
     const meetsTarget = overallRate < SZ_TARGET_RATE;
@@ -1038,14 +1571,18 @@
       badgeEl.className = "benchmark-status-badge alert";
     }
 
-    // 标尺滑动动效 (标尺量程见 SCALE_MAX)
+    // 标尺滑动动效
     const pinPercent = Math.min(Math.max((overallRate / SCALE_MAX) * 100, 2), 98);
     const pinEl = document.querySelector("#benchmarkPin");
     const pinLabelEl = document.querySelector("#benchmarkPinLabel");
     pinLabelEl.textContent = `本班 ${fmt(overallRate)}`;
-    setTimeout(() => {
+    if (reduceMotion) {
       pinEl.style.left = `${pinPercent}%`;
-    }, 150);
+    } else {
+      setTimeout(() => {
+        pinEl.style.left = `${pinPercent}%`;
+      }, 150);
+    }
 
     // 3. 性别数据分组与分析
     const genderOrder = ["女", "男"];
@@ -1064,11 +1601,32 @@
       return { label: gender, total: items.length, myopia: count, rate: percent(count, items.length) };
     });
 
+    // 填充前两张互补指标卡片（女生/男生近视率）
+    function renderGroupMetric(idx, groupItem, fallbackLabel) {
+      const labelEl = document.querySelector(`#metricGroup${idx}Label`);
+      const rateEl = document.querySelector(`#metricGroup${idx}Rate`);
+      const noteEl = document.querySelector(`#metricGroup${idx}Note`);
+      if (groupItem) {
+        const gLabel = genderName(groupItem.label);
+        labelEl.textContent = `${gLabel}近视率`;
+        animateNumber(rateEl, 0, groupItem.rate, 850, (v) => fmt(v));
+        noteEl.textContent = `${groupItem.total} 名${gLabel}中，${groupItem.myopia} 人被标记近视。`;
+      } else {
+        labelEl.textContent = `${fallbackLabel}近视率`;
+        rateEl.textContent = "--";
+        noteEl.textContent = `暂无${fallbackLabel}记录。`;
+      }
+    }
+    const femaleGroup = byGender.find((g) => g.label === "女") || byGender[0];
+    const maleGroup = byGender.find((g) => g.label === "男") || (byGender.length > 1 ? byGender[1] : null);
+    renderGroupMetric(1, femaleGroup, "女生");
+    renderGroupMetric(2, maleGroup, "男生");
+
     const genderRates = byGender.map((item) => item.rate);
     const genderGap = genderRates.length > 1 ? Math.max(...genderRates) - Math.min(...genderRates) : 0;
     const byRateDesc = [...byGender].sort((a, b) => b.rate - a.rate);
 
-    animateNumber(document.querySelector("#metricGap"), 0, genderGap, 800, (v) => `${v.toFixed(1)}点`);
+    animateNumber(document.querySelector("#metricGap"), 0, genderGap, 800, (v) => `${v.toFixed(1)} 个百分点`);
     document.querySelector("#metricGapNote").textContent = byGender.length > 1
       ? (genderGap === 0
         ? "各性别分组近视率持平。"
@@ -1078,46 +1636,70 @@
         : "暂无性别分组数据。";
 
     document.querySelector("#genderHint").textContent = byGender.length
-      ? `${byGender.map((item) => `${genderName(item.label)} ${item.total} 人，近视 ${item.myopia} 人`).join("；")}。`
+      ? `${byGender.map((item) => `${genderName(item.label)} ${item.total} 人，近视 ${item.myopia} 人`).join("；")}（虚线为全国均值 ${NATIONAL_PRIMARY_RATE}%）。`
       : "暂无性别分组数据。";
 
-    document.querySelector("#overallInsight").textContent = myopia
-      ? `全班近视率为 ${fmt(overallRate)}，约每 ${(total / myopia).toFixed(1)} 名学生中有 1 名被标记近视。当前样本中未近视人数为 ${total - myopia} 人。`
-      : `当前样本没有被标记近视的记录，未近视人数为 ${total} 人。`;
+    document.querySelector("#overallInsight").innerHTML = myopia
+      ? `全班近视率为 <strong>${fmt(overallRate)}</strong>（${myopia}/${total} 人），约每 <strong>${(total / myopia).toFixed(1)}</strong> 名学生中有 1 名被标记近视。当前样本中未近视人数为 <strong>${total - myopia}</strong> 人。`
+      : `当前样本没有被标记近视的记录，未近视人数为 <strong>${total}</strong> 人。`;
 
-    document.querySelector("#genderInsight").textContent = byGender.length > 1
-      ? `${byGender.map(fmtRateText).join("，")}，最高和最低相差 ${genderGap.toFixed(1)} 个百分点；样本较小，适合先作为观察信号。`
+    document.querySelector("#genderInsight").innerHTML = byGender.length > 1
+      ? `${byGender.map((item) => `${escapeHtml(genderName(item.label))}近视率为 <strong>${fmt(item.rate)}</strong>（${item.myopia}/${item.total}）`).join("，")}，最高和最低相差 <strong>${genderGap.toFixed(1)}</strong> 个百分点；样本较小，适合先作为观察信号。`
       : byGender.length === 1
-        ? `${fmtRateText(byGender[0])}；当前只有一个性别分组，不计算组间差异。`
+        ? `${escapeHtml(genderName(byGender[0].label))}近视率为 <strong>${fmt(byGender[0].rate)}</strong>（${byGender[0].myopia}/${byGender[0].total}）；当前只有一个性别分组，不计算组间差异。`
         : "暂无性别分组数据。";
 
-    // 性别柱状图与展开动画
-    const genderBarsEl = document.querySelector("#genderBars");
-    genderBarsEl.innerHTML = byGender.map((item, idx) => `
-      <div class="bar-row">
-        <b>${escapeHtml(genderName(item.label))}</b>
-        <div class="bar-track" aria-label="${escapeHtml(item.label)}近视率 ${fmt(item.rate)}">
-          <div class="bar-fill" id="barFill${idx}"></div>
-        </div>
-        <span class="bar-value">${fmt(item.rate)}</span>
-      </div>
-    `).join("");
+    const genderIconSvg = (label) => {
+      if (label === "女") {
+        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M12 14v7"/><path d="M9 18h6"/></svg>`;
+      }
+      if (label === "男") {
+        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="14" r="5"/><path d="M14 10l6-6"/><path d="M15 4h5v5"/></svg>`;
+      }
+      return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg>`;
+    };
 
-    requestAnimationFrame(() => {
+    // 性别柱状图（含全国均值参照虚线，超出均值自动用预警配色）
+    const genderBarsEl = document.querySelector("#genderBars");
+    genderBarsEl.innerHTML = byGender.map((item, idx) => {
+      const alertClass = item.rate >= NATIONAL_PRIMARY_RATE ? " is-alert" : "";
+      return `
+        <div class="bar-row">
+          <span class="bar-label">${escapeHtml(genderName(item.label))}</span>
+          <div class="bar-track" aria-label="${escapeHtml(item.label)}近视率 ${fmt(item.rate)}">
+            <div class="bar-fill-clip">
+              <div class="bar-fill${alertClass}" id="barFill${idx}"></div>
+            </div>
+            <div class="bar-ref-line" style="left: ${NATIONAL_PRIMARY_RATE}%" aria-hidden="true">
+              ${idx === 0 ? `<span class="bar-ref-label">全国均值 ${NATIONAL_PRIMARY_RATE}%</span>` : ""}
+            </div>
+          </div>
+          <span class="bar-value"><strong>${fmt(item.rate)}</strong><small>${item.myopia}/${item.total} 人</small></span>
+        </div>
+      `;
+    }).join("");
+
+    const applyBarWidths = () => {
       byGender.forEach((item, idx) => {
         const fill = document.getElementById(`barFill${idx}`);
         if (fill) fill.style.width = `${item.rate}%`;
       });
-    });
+    };
+    if (reduceMotion) {
+      applyBarWidths();
+    } else {
+      requestAnimationFrame(applyBarWidths);
+    }
 
     // 4. 学生点阵分布生成与交互筛选
     const matrixGridEl = document.querySelector("#matrixGrid");
-    const femaleCount = records.filter(r => r.gender === "女").length;
-    const maleCount = records.filter(r => r.gender === "男").length;
+    const matrixSummaryEl = document.querySelector("#matrixFilterSummary");
+    const matrixDetailEl = document.querySelector("#matrixActiveDetail");
+    const femaleCount = records.filter((r) => r.gender === "女").length;
+    const maleCount = records.filter((r) => r.gender === "男").length;
 
-    // 动态更新筛选按钮的计数值
     const filterBtns = document.querySelectorAll(".filter-btn");
-    filterBtns.forEach(btn => {
+    filterBtns.forEach((btn) => {
       const type = btn.getAttribute("data-filter");
       if (type === "all") btn.textContent = `全部 (${total})`;
       if (type === "female") btn.textContent = `女生 (${femaleCount})`;
@@ -1129,16 +1711,17 @@
     matrixGridEl.innerHTML = records.map((student, i) => {
       const idx = String(i + 1).padStart(2, "0");
       const isFemale = student.gender === "女";
-      const icon = isFemale ? "♀" : (student.gender === "男" ? "♂" : "•");
+      const isMale = student.gender === "男";
+      const icon = genderIconSvg(student.gender);
       const statusText = student.myopia ? "已近视" : "未近视";
       const cellClass = student.myopia ? "myopia-yes" : "myopia-no";
-      const genderClass = isFemale ? "gender-f" : "gender-m";
+      const genderClass = isFemale ? "gender-f" : (isMale ? "gender-m" : "gender-other");
       const safeGender = escapeHtml(student.gender);
       const safeGenderLabel = escapeHtml(genderName(student.gender));
       const detailText = `#${idx} ${safeGenderLabel} · ${statusText}`;
 
       return `
-        <div class="student-cell ${cellClass} ${genderClass}" data-gender="${safeGender}" data-myopia="${Boolean(student.myopia)}" tabindex="0" role="group" aria-label="${detailText}">
+        <div class="student-cell ${cellClass} ${genderClass}" data-gender="${safeGender}" data-myopia="${Boolean(student.myopia)}" data-detail="${detailText}" tabindex="0" role="listitem" aria-label="${detailText}">
           <span class="cell-icon" aria-hidden="true">${icon}</span>
           <span class="cell-num" aria-hidden="true">#${idx}</span>
           <div class="cell-tooltip" aria-hidden="true">${detailText}</div>
@@ -1146,12 +1729,67 @@
       `;
     }).join("");
 
-    // 筛选按钮切换事件
+    function updateMatrixSummary(filterType) {
+      let subset = records;
+      let label = "全部";
+      if (filterType === "female") {
+        subset = records.filter((r) => r.gender === "女");
+        label = "女生";
+      } else if (filterType === "male") {
+        subset = records.filter((r) => r.gender === "男");
+        label = "男生";
+      } else if (filterType === "myopia") {
+        subset = records.filter((r) => r.myopia);
+        label = "仅近视";
+      } else if (filterType === "clear") {
+        subset = records.filter((r) => !r.myopia);
+        label = "未近视";
+      }
+      const subMyopia = subset.filter((r) => r.myopia).length;
+      const subRate = fmt(percent(subMyopia, subset.length));
+      matrixSummaryEl.textContent = subset.length
+        ? `当前筛选「${label}」：${subset.length} 人，其中近视 ${subMyopia} 人（${subRate}）。`
+        : `当前筛选「${label}」：暂无匹配记录。`;
+    }
+    updateMatrixSummary("all");
+
+    // 靠边卡片 Tooltip 自动对齐 + 点击/键盘聚焦显示详情
+    function alignCellTooltip(cell) {
+      cell.classList.remove("tip-align-left", "tip-align-right");
+      const gridRect = matrixGridEl.getBoundingClientRect();
+      const cellRect = cell.getBoundingClientRect();
+      if (cellRect.left - gridRect.left < 54) {
+        cell.classList.add("tip-align-left");
+      } else if (gridRect.right - cellRect.right < 54) {
+        cell.classList.add("tip-align-right");
+      }
+    }
+
+    matrixGridEl.addEventListener("pointerenter", (e) => {
+      const cell = e.target.closest(".student-cell");
+      if (cell) alignCellTooltip(cell);
+    }, true);
+
+    matrixGridEl.addEventListener("focusin", (e) => {
+      const cell = e.target.closest(".student-cell");
+      if (cell) {
+        alignCellTooltip(cell);
+        matrixDetailEl.textContent = `当前选中：${cell.getAttribute("data-detail")}`;
+      }
+    });
+
+    matrixGridEl.addEventListener("click", (e) => {
+      const cell = e.target.closest(".student-cell");
+      if (cell && !cell.classList.contains("dimmed")) {
+        matrixDetailEl.textContent = `当前选中：${cell.getAttribute("data-detail")}`;
+      }
+    });
+
     document.querySelector("#filterGroup").addEventListener("click", (e) => {
       const btn = e.target.closest(".filter-btn");
       if (!btn) return;
 
-      document.querySelectorAll(".filter-btn").forEach(b => {
+      document.querySelectorAll(".filter-btn").forEach((b) => {
         b.classList.remove("active");
         b.setAttribute("aria-pressed", "false");
       });
@@ -1159,9 +1797,9 @@
       btn.setAttribute("aria-pressed", "true");
 
       const filter = btn.getAttribute("data-filter");
-      const cells = document.querySelectorAll(".student-cell");
+      updateMatrixSummary(filter);
 
-      cells.forEach(cell => {
+      document.querySelectorAll(".student-cell").forEach((cell) => {
         const gender = cell.getAttribute("data-gender");
         const isMyopia = cell.getAttribute("data-myopia") === "true";
 
@@ -1181,6 +1819,170 @@
           cell.setAttribute("aria-hidden", "true");
         }
       });
+    });
+
+    // 5. 历次变化趋势图（存在 >= 2 条历史记录时展示）
+    function renderTrendChart(snapshots) {
+      const panelEl = document.querySelector("#trendPanel");
+      if (!Array.isArray(snapshots) || snapshots.length < 2) {
+        panelEl.hidden = true;
+        return;
+      }
+      panelEl.hidden = false;
+
+      const points = snapshots.map((item) => {
+        const rate = percent(item.myopia, item.total);
+        const fRate = percent(item.femaleMyopia || 0, item.femaleTotal || 0);
+        const mRate = percent(item.maleMyopia || 0, item.maleTotal || 0);
+        return { ...item, rate, fRate, mRate };
+      });
+
+      const first = points[0];
+      const latest = points[points.length - 1];
+      const delta = latest.rate - first.rate;
+      const deltaText = delta === 0
+        ? "与首次记录持平"
+        : `较首次记录（${first.date}）${delta > 0 ? "上升" : "下降"} ${Math.abs(delta).toFixed(1)} 个百分点`;
+      document.querySelector("#trendHint").textContent = `共记录 ${points.length} 次统计快照，当前整体近视率 ${deltaText}。`;
+
+      const maxRate = Math.max(...points.map((p) => p.rate), SZ_TARGET_RATE);
+      const yMax = maxRate > 45 ? Math.min(100, Math.ceil((maxRate + 8) / 10) * 10) : 50;
+      const width = 720;
+      const height = 224;
+      const padL = 44;
+      const padR = 104;
+      const padT = 26;
+      const padB = 34;
+      const plotW = width - padL - padR;
+      const plotH = height - padT - padB;
+
+      const getX = (idx) => padL + (points.length === 1 ? plotW / 2 : (plotW / (points.length - 1)) * idx);
+      const getY = (val) => padT + plotH - (Math.min(Math.max(val, 0), yMax) / yMax) * plotH;
+
+      const gridLines = [0, 0.25, 0.5, 0.75, 1].map((ratio) => {
+        const val = Math.round(yMax * ratio);
+        const y = getY(val);
+        return `
+          <line x1="${padL}" y1="${y.toFixed(1)}" x2="${width - padR}" y2="${y.toFixed(1)}" stroke="#e3e9ee" stroke-width="1" />
+          <text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="#5f6f7a">${val}%</text>
+        `;
+      }).join("");
+
+      const refY = getY(NATIONAL_PRIMARY_RATE);
+      const szY = getY(SZ_TARGET_RATE);
+      const labelX = width - padR + 8;
+      const refLine = `
+        <line x1="${padL}" y1="${szY.toFixed(1)}" x2="${width - padR}" y2="${szY.toFixed(1)}" stroke="#d1493b" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="3 3" />
+        <text x="${labelX}" y="${(szY - 2).toFixed(1)}" text-anchor="start" font-size="10" font-weight="700" fill="#d1493b">深圳目标 ${SZ_TARGET_RATE}%</text>
+        <line x1="${padL}" y1="${refY.toFixed(1)}" x2="${width - padR}" y2="${refY.toFixed(1)}" stroke="#0a8f74" stroke-width="1.5" stroke-dasharray="5 4" />
+        <text x="${labelX}" y="${(refY + 9).toFixed(1)}" text-anchor="start" font-size="10" font-weight="700" fill="#076c57">全国均值 ${NATIONAL_PRIMARY_RATE}%</text>
+      `;
+
+      const coords = points.map((p, idx) => ({ x: getX(idx), y: getY(p.rate), data: p }));
+      const polylinePts = coords.map((c) => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ");
+      const areaPts = `${coords[0].x.toFixed(1)},${(padT + plotH).toFixed(1)} ${polylinePts} ${coords[coords.length - 1].x.toFixed(1)},${(padT + plotH).toFixed(1)}`;
+
+      const nodesHtml = coords.map((c, idx) => {
+        const p = c.data;
+        const isAlert = p.rate >= SZ_TARGET_RATE;
+        const isBuffer = !isAlert && p.rate >= NATIONAL_PRIMARY_RATE;
+        const dotColor = isAlert ? "#d1493b" : (isBuffer ? "#c27d00" : "#2968ba");
+        return `
+          <g class="trend-node" data-idx="${idx}" tabindex="0" role="button" aria-label="${escapeHtml(p.date)} 近视率 ${fmt(p.rate)}" style="cursor:pointer;">
+            <line class="trend-guide" x1="${c.x.toFixed(1)}" y1="${padT}" x2="${c.x.toFixed(1)}" y2="${(padT + plotH).toFixed(1)}" stroke="#2968ba" stroke-opacity="0" stroke-width="1.2" stroke-dasharray="3 3" />
+            <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="16" fill="transparent" />
+            <circle class="trend-halo" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="10" fill="${dotColor}" fill-opacity="0" />
+            <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="5" fill="#ffffff" stroke="${dotColor}" stroke-width="2.5" />
+            <text x="${c.x.toFixed(1)}" y="${(c.y - 12).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#131c24">${fmt(p.rate)}</text>
+            <text x="${c.x.toFixed(1)}" y="${(height - 10).toFixed(1)}" text-anchor="middle" font-size="11" fill="#5c6b77">${escapeHtml(p.date)}</text>
+          </g>
+        `;
+      }).join("");
+
+      const chartEl = document.querySelector("#trendChart");
+      chartEl.innerHTML = `
+        <svg class="trend-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="班级历次近视率趋势折线图">
+          <defs>
+            <linearGradient id="trendAreaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2968ba" stop-opacity="0.2" />
+              <stop offset="100%" stop-color="#2968ba" stop-opacity="0.01" />
+            </linearGradient>
+          </defs>
+          ${gridLines}
+          ${refLine}
+          <polygon points="${areaPts}" fill="url(#trendAreaGrad)" />
+          <polyline points="${polylinePts}" fill="none" stroke="#2968ba" stroke-width="2.75" stroke-linejoin="round" stroke-linecap="round" />
+          ${nodesHtml}
+        </svg>
+      `;
+
+      const detailBarEl = document.querySelector("#trendDetailBar");
+      const allNodes = chartEl.querySelectorAll(".trend-node");
+      function showNodeDetail(idx) {
+        const p = points[idx];
+        if (!p) return;
+        allNodes.forEach((node, nIdx) => {
+          const active = nIdx === idx;
+          node.querySelector(".trend-guide").setAttribute("stroke-opacity", active ? "0.45" : "0");
+          node.querySelector(".trend-halo").setAttribute("fill-opacity", active ? "0.18" : "0");
+        });
+        const genderParts = [];
+        if (p.femaleTotal) genderParts.push(`女生 ${fmt(p.fRate)}（${p.femaleMyopia}/${p.femaleTotal}）`);
+        if (p.maleTotal) genderParts.push(`男生 ${fmt(p.mRate)}（${p.maleMyopia}/${p.maleTotal}）`);
+        detailBarEl.innerHTML = `
+          <span><strong>${escapeHtml(p.date)}</strong> · 全班 ${p.total} 人，近视 ${p.myopia} 人（<strong>${fmt(p.rate)}</strong>）</span>
+          <span>${escapeHtml(genderParts.join("；"))}</span>
+        `;
+      }
+      showNodeDetail(points.length - 1);
+
+      allNodes.forEach((node) => {
+        const idx = Number(node.getAttribute("data-idx"));
+        node.addEventListener("mouseenter", () => showNodeDetail(idx));
+        node.addEventListener("focus", () => showNodeDetail(idx));
+        node.addEventListener("click", () => showNodeDetail(idx));
+      });
+    }
+    renderTrendChart(historyRecords);
+
+    // 6. 一键复制班级播报摘要
+    const copyBtn = document.querySelector("#copySummaryBtn");
+    const copyBtnText = copyBtn.querySelector("span");
+    copyBtn.addEventListener("click", async () => {
+      const updatedText = document.querySelector("#dataUpdated").textContent.trim();
+      const genderSummaryText = byGender.map(fmtRateText).join("，");
+      const targetText = meetsTarget
+        ? `低于深圳 2030 目标（<${SZ_TARGET_RATE}%）`
+        : `高于深圳 2030 目标（<${SZ_TARGET_RATE}%）`;
+      const summaryText = `【班级近视率播报｜${updatedText}】全班有效统计 ${total} 人，近视 ${myopia} 人，整体近视率 ${fmt(overallRate)}（${nationalCmp}，${targetText}）。${genderSummaryText}。`;
+
+      let copied = false;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(summaryText);
+          copied = true;
+        } catch {
+          copied = false;
+        }
+      }
+      if (!copied) {
+        const ta = document.createElement("textarea");
+        ta.value = summaryText;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        copied = document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+
+      copyBtn.classList.add("copied");
+      copyBtnText.textContent = copied ? "已复制播报摘要" : "复制失败，请手动复制";
+      setTimeout(() => {
+        copyBtn.classList.remove("copied");
+        copyBtnText.textContent = "复制班级播报摘要";
+      }, 2200);
     });
   </script>
 </body>
